@@ -1,0 +1,8 @@
+* About
+A website where the cocktails of La Sirene live. La Sirene is a brewery and bar in Melbourne, Australia, specialising in farmhouse style ales. To read the story of La Sirene, or to try some of their delicious beers, visit their website:
+[[https://lasirene.com.au/][LaSirene.com.au]]
+
+* What needs work
+- [ ] Move CSS + JS to separate assets folders
+- [ ] Webpage for packdown procedure, lights locations etc.
+

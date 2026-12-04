@@ -1,0 +1,163 @@
+#+title: La Sirene Cocktails
+#+DESCRIPTION: A website where cocktails live
+#+STARTUP: fold
+
+* Keybinds
+** Navigation
+*** ] ] - org-next-visible-heading
+Next heading
+*** [ [ - org-previous-visible-heading
+Previous heading
+*** ] h - org-forward-heading-same-level
+Next heading same level
+*** [ h - org-backward-heading-same-level
+Previous heading same level
+*** g h - org-up-element
+Move to upper (heading) element
+*** z u - outline-up-heading
+Backward to higher level heading
+*** C-c C-j - org-goto
+Jump to different place without changing the current outline visibility
+** Visualising
+*** z c - +org/close-fold
+Folds current heading
+*** z M - +org/close-all-folds
+Folds all visual headings
+** Correcting
+*** ] s - +spell/next-error
+Next ispell error
+*** [ s - +spell/previous-error
+Previous ispell error
+** Table-of-contents
+*** SPC m ; - reftex-toc
+Open reftex table of contents for the entire document
+*** TAB - reftex-toc-goto-line
+Go to document location in other window, TOC window stays
+*** f - reftex-toc-toggle-follow
+Toggle follow (other LaTeX doc window follows with context)
+*** r l - reftex-toc-rename-label
+Rename the currently selected label in *toc* buffer
+*** g O - reftex-toc-view-line
+View document location in other window
+*** J - reftex-toc-jump
+Jump to specified section (e.g. '3 J' jumps to section 3)
+*** < / > - reftex-toc-demote/promote
+Demote or promote section or sections within selected region at point
+* Searcher
+Change ~search_string~ value to search for a particular string.
+        e.g. ~search_string="flowpose"~
+Change ~excluded_dirs~ to exclude particular directories from grep search.
+        e.g. ~excluded_dirs=(":!./logs/*" ":!./org/*")~
+#+begin_src bash :results output
+## ----------------------
+search_string="goblin army"
+excluded_dirs=(
+    ":!./build/*"
+    ":!./out/*"
+    ":!./*.aux"
+    ":!./*.log"
+    ":!./*.toc"
+    ":!./*.bbl"
+    ":!./*.blg"
+    ":!./*.fls"
+    ":!./*.fdb_latexmk"
+    ":!./*.synctex.gz"
+    ":!./*.pdf"
+    ":!./*.png"
+    ":!./*.drawio"
+    ":!./*.eps"
+    ":!./.project-scratch.org"
+)
+## ----------------------
+
+# Search for the file names
+git grep -l $search_string -- ${excluded_dirs[@]}
+# Provide a file count
+echo -e "\nThere are $(git grep -l $search_string -- ${excluded_dirs[@]} | wc -l) files containing '${search_string}'"
+#+end_src
+
+#+RESULTS:
+:
+: There are 0 files containing 'goblin army'
+
+* Test bed
+** LaTeX testing
+You can quickly test what blocks of LaTeX code looks like by exporting them as images. This can be as simple or as complex as you'd like.
+You can use #+LATEX_HEADER: <arg> to define things before the latex block runs, like \usepackage{etoolbox} and others.
+You can export them as images using :exports results :file <filename.png>.
+More examples can be found [[https://orgmode.org/worg/org-contrib/babel/languages/ob-doc-LaTeX.html][here]].
+
+#+LATEX_HEADER: \usepackage{etoolbox}
+#+LATEX_HEADER: \csdef{RQ1}{What is the effect of X on Y?}
+#+LATEX_HEADER: \csdef{RQ1.1}{How does X specifically influence sub-factor Z?}
+#+LATEX_HEADER: \newcommand{\RQ}[1]{\csuse{#1}}
+#+BEGIN_SRC latex :exports results :file test.png 
+The first research question is:
+\RQ{RQ1}
+And sub-questions:
+\begin{itemize}
+    \item[] \RQ{RQ1.1}
+    \item[] \RQ{RQ1.2}
+\end{itemize}
+#+END_SRC
+
+** Python testing
+#+begin_src python :results output
+print("Hello world!")
+#+end_src
+
+#+RESULTS:
+: Hello world!
+* TODOs
+** Manual
+*** General
+- [ ] Ensure you run [[*Setup][Setup]] to copy the refs.bib!
+*** Section 2
+- [ ] Complete section 2
+- [ ] First item on the list!
+** Scanner
+Run scanner by moving cursor inside codeblock, then executing code =C-c C-c=
+#+NAME: scan-todos
+#+BEGIN_SRC emacs-lisp :results none
+(require 'cl-lib)
+(let* ((root (file-name-directory (buffer-file-name)))
+       (extensions '(".py" ".js" ".ts" ".jsx" ".tsx"
+                     ".rb" ".go" ".rs" ".java" ".c" ".cpp" ".h"
+                     ".sh" ".bash" ".zsh" ".css" ".scss" ".html"
+                     ".el" ".clj" ".ex" ".exs" ".md" ".org" ".tex"))
+       (exclude-dirs '(".git" "node_modules" ".venv" "venv" "__pycache__"
+                       "dist" "build" ".next" "target" "vendor"))
+       (output ""))
+  (dolist (file (directory-files-recursively root "."))
+    (let ((rel (file-relative-name file root)))
+      (when (and (cl-some (lambda (e) (string-suffix-p e file)) extensions)
+                 (not (cl-some (lambda (d) (string-match-p (regexp-quote (concat "/" d "/")) (concat "/" rel))) exclude-dirs)))
+        (with-temp-buffer
+          (insert-file-contents file)
+          (goto-char (point-min))
+          (let (found)
+            (while (re-search-forward "TODO:[[:space:]]*\\(.*\\)" nil t)
+              (unless found
+                (setq output (concat output (format "*** ~%s~\n" rel)))
+                (setq found t))
+              (setq output (concat output
+                                   (format "    - Line %d: %s [[file:%s::%d][→]]\n"
+                                           (line-number-at-pos)
+                                           (string-trim (match-string 1))
+                                           rel
+                                           (line-number-at-pos))))))))))
+  (save-excursion
+    (goto-char (point-min))
+    (when (re-search-forward "^\\*\\* Items$" nil t)
+      (forward-line 1)
+      (let ((start (point))
+            (end (save-excursion
+                   (if (re-search-forward "^\\*\\* " nil t)
+                       (line-beginning-position)
+                     (point-max)))))
+        (delete-region start end)
+        (insert "\n" (if (string-empty-p output) "   /No TODOs found./\n" output) "\n")))))
+#+END_SRC
+
+
+** Items

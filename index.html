@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocktail Recipe Book</title>
+
+<style>
+/* Windows 95 style */
+body {
+    margin: 0;
+    padding: 20px;
+    background: #008080;
+    font-family: "MS Sans Serif", Tahoma, sans-serif;
+    font-size: 14px;
+    color: black;
+}
+
+/* Main window */
+.window {
+    max-width: 1000px;
+    margin: auto;
+
+    background: #c0c0c0;
+
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+
+    box-shadow:
+        inset 1px 1px #dfdfdf,
+        inset -1px -1px #808080;
+}
+
+/* Title bar */
+.title-bar {
+    background: linear-gradient(to right, #000080, #1084d0);
+    color: white;
+    padding: 4px 8px;
+    font-weight: bold;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.window-buttons {
+    display: flex;
+    gap: 2px;
+}
+
+.window-button {
+    width: 16px;
+    height: 16px;
+
+    background: #c0c0c0;
+
+    border-top: 1px solid white;
+    border-left: 1px solid white;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+
+    text-align: center;
+    line-height: 14px;
+    color: black;
+    font-size: 10px;
+}
+
+/* Main content */
+.content {
+    display: flex;
+    height: 600px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 30%;
+    padding: 8px;
+
+    border-right: 2px solid #808080;
+}
+
+.recipe-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 400px;
+}
+
+.recipe-list li {
+    /* padding: 6px; */
+    margin-bottom: 2px;
+}
+
+/* .recipe-list li:hover { */
+/*     background: #000080; */
+/*     color: white; */
+/* } */
+
+.recipe-list button {
+    display: block;
+    width: 100%;
+    padding: 6px;
+    background: none;
+    border: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.recipe-list button:focus-visible {
+    outline: none;
+}
+
+.recipe-list li.selected {
+    background: #c8c8f0;
+    box-shadow: inset 4px 0 0 #000080;
+}
+
+.recipe-list li:hover,
+.recipe-list li:has(button:focus-visible) {
+    background: #000080;
+    color: white;
+}
+
+.recipe-list li:has(button:focus-visible) {
+    outline: 2px solid #000080;
+    outline-offset: 2px;
+}
+
+/* Recipe panel */
+.recipe-panel {
+    flex: 1;
+    padding: 16px;
+}
+
+.panel {
+    background: white;
+    height: 95%;
+    padding: 12px;
+
+    border-top: 2px solid #808080;
+    border-left: 2px solid #808080;
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+
+    overflow-y: auto;
+    display: none;
+}
+
+.show {
+    display: block;
+}
+
+h2 {
+    margin-top: 0;
+    color: #000080;
+}
+
+.ingredients {
+    background: #efefef;
+    padding: 10px;
+    margin-bottom: 15px;
+
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid white;
+    border-bottom: 1px solid white;
+}
+
+.footer {
+    padding: 5px 10px;
+    border-top: 1px solid #808080;
+    background: #c0c0c0;
+    font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<div class="window">
+
+    <div class="title-bar">
+        <span>🍸 Cocktail Recipe Book</span>
+
+        <div class="window-buttons">
+            <div class="window-button">_</div>
+            <div class="window-button">□</div>
+            <div class="window-button">✕</div>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <aside class="sidebar">
+            <h3>Recipes</h3>
+
+            <ul id="cocktailList" class="recipe-list">
+              <li>
+                <button type="button" data-id="old_fashioned">Old Fashioned</button>
+              </li>
+              <li>
+                <button type="button" data-id="whiskey_sour">Whiskey Sour</button>
+              </li>
+              <li>
+                <button type="button" data-id="negroni">Negroni</button>
+              </li>
+              <li>
+                <button type="button" data-id="margarita">Margarita</button>
+              </li>
+              <li>
+                <button type="button" data-id="mojito">Mojito</button>
+              </li>
+              <li>
+                <button type="button" data-id="martini">Martini</button>
+              </li>
+              <li>
+                <button type="button" data-id="daiquiri">Daiquiri</button>
+              </li>
+              <li>
+                <button type="button" data-id="manhattan">Manhattan</button>
+              </li>
+            </ul>
+        </aside>
+
+        <main class="recipe-panel">
+
+            <div id="old_fashioned" class="panel">
+                <h2>Old Fashioned</h2>
+
+                <div class="ingredients">
+                    <strong>Ingredients</strong>
+                    <ul>
+                        <li>60ml Bourbon</li>
+                        <li>1 Sugar Cube</li>
+                        <li>2 Dash Angostura Bitters</li>
+                        <li>Orange Peel</li>
+                    </ul>
+                </div>
+
+                <h3>Method</h3>
+
+                <ol>
+                    <li>Muddle sugar and bitters in a rocks glass.</li>
+                    <li>Add bourbon and ice.</li>
+                    <li>Stir until chilled.</li>
+                    <li>Garnish with orange peel.</li>
+                </ol>
+
+                <h3>Glassware</h3>
+                <p>Rocks Glass</p>
+            </div>
+
+
+            <div id="whiskey_sour" class="panel">
+                <h2>Whiskey Sour</h2>
+
+                <div class="ingredients">
+                    <strong>Ingredients</strong>
+                    <ul>
+                        <li>60ml Bourbon</li>
+                        <li>1 Sugar Cube</li>
+                        <li>2 Dash Angostura Bitters</li>
+                        <li>Orange Peel</li>
+                    </ul>
+                </div>
+
+                <h3>Method</h3>
+
+                <ol>
+                    <li>Muddle sugar and bitters in a rocks glass.</li>
+                    <li>Add bourbon and ice.</li>
+                    <li>Stir until chilled.</li>
+                    <li>Garnish with orange peel.</li>
+                </ol>
+
+                <h3>Glassware</h3>
+                <p>Rocks Glass</p>
+            </div>
+
+            <div id="negroni" class="panel">
+                <h2>Negroni</h2>
+
+                <div class="ingredients">
+                    <strong>Ingredients</strong>
+                    <ul>
+                        <li>60ml Bourbon</li>
+                        <li>1 Sugar Cube</li>
+                        <li>2 Dash Angostura Bitters</li>
+                        <li>Orange Peel</li>
+                    </ul>
+                </div>
+
+                <h3>Method</h3>
+
+                <ol>
+                    <li>Muddle sugar and bitters in a rocks glass.</li>
+                    <li>Add bourbon and ice.</li>
+                    <li>Stir until chilled.</li>
+                    <li>Garnish with orange peel.</li>
+                </ol>
+
+                <h3>Glassware</h3>
+                <p>Rocks Glass</p>
+            </div>
+
+            <div id="margarita" class="panel">
+                <h2>Margarita</h2>
+
+                <div class="ingredients">
+                    <strong>Ingredients</strong>
+                    <ul>
+                        <li>60ml Bourbon</li>
+                        <li>1 Sugar Cube</li>
+                        <li>2 Dash Angostura Bitters</li>
+                        <li>Orange Peel</li>
+                    </ul>
+                </div>
+
+                <h3>Method</h3>
+
+                <ol>
+                    <li>Muddle sugar and bitters in a rocks glass.</li>
+                    <li>Add bourbon and ice.</li>
+                    <li>Stir until chilled.</li>
+                    <li>Garnish with orange peel.</li>
+                </ol>
+
+                <h3>Glassware</h3>
+                <p>Rocks Glass</p>
+            </div>
+
+            <div id="mojito" class="panel">
+                <h2>Mojito</h2>
+
+                <div class="ingredients">
+                    <strong>Ingredients</strong>
+                    <ul>
+                        <li>60ml Bourbon</li>
+                        <li>1 Sugar Cube</li>
+                        <li>2 Dash Angostura Bitters</li>
+                        <li>Orange Peel</li>
+                    </ul>
+                </div>
+
+                <h3>Method</h3>
+
+                <ol>
+                    <li>Muddle sugar and bitters in a rocks glass.</li>
+                    <li>Add bourbon and ice.</li>
+                    <li>Stir until chilled.</li>
+                    <li>Garnish with orange peel.</li>
+                </ol>
+
+                <h3>Glassware</h3>
+                <p>Rocks Glass</p>
+            </div>
+
+            <div id="martini" class="panel">
+                <h2>Martini</h2>
+
+                <div class="ingredients">
+                    <strong>Ingredients</strong>
+                    <ul>
+                        <li>60ml Bourbon</li>
+                        <li>1 Sugar Cube</li>
+                        <li>2 Dash Angostura Bitters</li>
+                        <li>Orange Peel</li>
+                    </ul>
+                </div>
+
+                <h3>Method</h3>
+
+                <ol>
+                    <li>Muddle sugar and bitters in a rocks glass.</li>
+                    <li>Add bourbon and ice.</li>
+                    <li>Stir until chilled.</li>
+                    <li>Garnish with orange peel.</li>
+                </ol>
+
+                <h3>Glassware</h3>
+                <p>Rocks Glass</p>
+            </div>
+
+            <div id="daiquiri" class="panel">
+                <h2>Daiquiri</h2>
+
+                <div class="ingredients">
+                    <strong>Ingredients</strong>
+                    <ul>
+                        <li>60ml Bourbon</li>
+                        <li>1 Sugar Cube</li>
+                        <li>2 Dash Angostura Bitters</li>
+                        <li>Orange Peel</li>
+                    </ul>
+                </div>
+
+                <h3>Method</h3>
+
+                <ol>
+                    <li>Muddle sugar and bitters in a rocks glass.</li>
+                    <li>Add bourbon and ice.</li>
+                    <li>Stir until chilled.</li>
+                    <li>Garnish with orange peel.</li>
+                </ol>
+
+                <h3>Glassware</h3>
+                <p>Rocks Glass</p>
+            </div>
+
+            <div id="manhattan" class="panel">
+                <h2>Manhattan</h2>
+
+                <div class="ingredients">
+                    <strong>Ingredients</strong>
+                    <ul>
+                        <li>60ml Bourbon</li>
+                        <li>1 Sugar Cube</li>
+                        <li>2 Dash Angostura Bitters</li>
+                        <li>Orange Peel</li>
+                    </ul>
+                </div>
+
+                <h3>Method</h3>
+
+                <ol>
+                    <li>Muddle sugar and bitters in a rocks glass.</li>
+                    <li>Add bourbon and ice.</li>
+                    <li>Stir until chilled.</li>
+                    <li>Garnish with orange peel.</li>
+                </ol>
+
+                <h3>Glassware</h3>
+                <p>Rocks Glass</p>
+            </div>
+
+        </main>
+
+    </div>
+
+    <div class="footer">
+        <!-- Ready | 8 cocktails loaded -->
+    </div>
+
+</div>
+
+<!-- JS -->
+<script type="text/javascript">
+  const list = document.querySelector('#cocktailList');
+  const panels = document.querySelectorAll('.panel');
+
+  // fill footer...
+  const footer = document.querySelector('.footer');
+  footer.textContent = "Ready | " + panels.length.toString() + " cocktails loaded";
+
+  list.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button || !list.contains(button)) return;
+
+      // Clear the previous selection
+      list.querySelectorAll('li.selected').forEach(li => li.classList.remove('selected'));
+      list.querySelectorAll('button[aria-current]').forEach(b => b.removeAttribute('aria-current'));
+
+      // Mark the new one
+      button.closest('li').classList.add('selected');
+      button.setAttribute('aria-current', 'true');
+
+      // Remove the "show" class from all "panels" list
+      panels.forEach(panel => {
+          if (panel.id !== button.dataset.id) panel.classList.remove('show')
+      });
+      
+      // panels.forEach(panel => panel.classList.remove('show'));
+
+      const selector = `.panel[id="${button.dataset.id}"]`;
+
+      document.querySelector(selector).classList.add('show');
+
+      console.log('Clicked:', button.textContent.trim());
+      console.log('Custom data:', button.dataset.id);
+  });
+</script>
+
+</body>
+</html>
