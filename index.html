@@ -24,7 +24,6 @@
 
         <aside class="sidebar">
             <h3>Classics</h3>
-
             <ul class="recipe-list">
               <li>
                 <button type="button" data-id="old_fashioned">Old Fashioned</button>
@@ -39,6 +38,9 @@
                 <button type="button" data-id="margarita">Margarita</button>
               </li>
               <li>
+                <button type="button" data-id="spicy_margarita">Spicy Margarita</button>
+              </li>
+              <li>
                 <button type="button" data-id="mojito">Mojito</button>
               </li>
               <li>
@@ -50,12 +52,8 @@
               <li>
                 <button type="button" data-id="manhattan">Manhattan</button>
               </li>
-            </ul>
-
-            <h3>Farmhouse Cocktails</h3>
-            <ul class="recipe-list">
               <li>
-                <button type="button" data-id="fred_negroni">Fred Negroni</button>
+                <button type="button" data-id="espresso_martini">Espresso Martini</button>
               </li>
             </ul>
 
@@ -64,278 +62,674 @@
               <li>
                 <button type="button" data-id="aperol_spritz">Aperol Spritz</button>
               </li>
+              <li>
+                <button type="button" data-id="grapefruit_spritz">Pink Grapefruit Gin Spritz</button>
+              </li>
+              <li>
+                <button type="button" data-id="bianco_spritz">Martini Bianco Spritz</button>
+              </li>
+            </ul>
+
+            <h3>Sours</h3>
+            <ul class="recipe-list">
+              <li>
+                <button type="button" data-id="mastiha_sour">Mastiha Sour</button>
+              </li>
+            </ul>
+
+            <h3>Wild Ale Cocktails</h3>
+            <ul class="recipe-list">
+              <li>
+                <button type="button" data-id="citray_spritz">Citray Gin Spritz</button>
+              </li>
+              <li>
+                <button type="button" data-id="fred_negroni">Fred Negroni</button>
+              </li>
+              <li>
+                <button type="button" data-id="praline_frappe">Praline Frappe</button>
+              </li>
+            </ul>
+
+            <h3>Aperitifs, Digestifs and Sake</h3>
+            <ul class="recipe-list">
+              <li>
+                <button type="button" data-id="aperitifs_digestifs">Aperitifs and Digestifs</button>
+              </li>
+              <li>
+                <button type="button" data-id="aperitif_spritz">Aperitif Spritz</button>
+              </li>
+              <li>
+                <button type="button" data-id="sake">Sake</button>
+              </li>
+            </ul>
+
+            <h3>Non-Alc Drinks</h3>
+            <ul class="recipe-list">
+              <li>
+                <button type="button" data-id="hopflower_spritz">Aged Hop Flower & Lemon Spritz</button>
+              </li>
+              <li>
+                <button type="button" data-id="lemon_lime_bitters">Lemon, Lime and Bitters</button>
+              </li>
             </ul>
         </aside>
 
+        <!-- RECIPES -->
         <main class="recipe-panel">
+          <!-- CLASSICS -->
+          <div id="old_fashioned" class="panel">
+            <h2>Old Fashioned</h2>
 
-            <div id="old_fashioned" class="panel">
-              <h2>Old Fashioned</h2>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>50ml Bourbon</li>
+                <li>10ml Simple syrup</li>
+                <li>6 Dashes Angostura bitters</li>
+              </ul>
 
-              <div class="ingredients">
-                <strong>Ingredients</strong>
-                <ul>
-                  <li>60ml Bourbon</li>
-                  <li>1 Sugar Cube</li>
-                  <li>2 Dash Angostura Bitters</li>
-                </ul>
-
-                <u>Garnish</u>
-                <ul>
-                  <li>Orange Peel</li>
-                </ul>
-              </div>
-
-              <h3>Method</h3>
-              <ol>
-                <li>Muddle sugar and bitters in a rocks glass.</li>
-                <li>Add bourbon and ice.</li>
-                <li>Stir until chilled.</li>
-                <li>Garnish with orange peel.</li>
-              </ol>
-
-              <h3>Glassware</h3>
-              <p>Rocks Glass</p>
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated orange</li>
+              </ul>
             </div>
 
-            <div id="whiskey_sour" class="panel">
-              <h2>Whiskey Sour</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Add ingredients to rocks glass and stir.</li>
+              <li>Add large ice cube, garnish with dehydrated orange.</li>
+            </ol>
 
-              <div class="ingredients">
-                <strong>Ingredients</strong>
-                <ul>
-                  <li>25ml Lemon juice</li>
-                  <li>15ml Sugar syrup</li>
-                  <li>50ml Whiskey</li>
-                  <li>1 Egg white</li>
-                </ul>
+            <h3>Glassware</h3>
+            <p>Rocks glass</p>
+          </div>
 
-                <u>Garnish</u>
-                <ul>
-                  <li>Skewer orance peel and maraschino cherry</li>
-                </ul>
-              </div>
+          <div id="whiskey_sour" class="panel">
+            <h2>Whiskey Sour</h2>
 
-              <h3>Method</h3>
-              <ol>
-                <li>Add all ingredients (excluding garnish) to a cocktail shaker.</li>
-                <li>Dry shake without ice to bind egg white.</li>
-                <li>Add ice to shaker and shake again.</li>
-                <li>Strain into rocks glass with large ice cube and garnish.</li>
-              </ol>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>25ml Lemon juice</li>
+                <li>15ml Sugar syrup</li>
+                <li>50ml Whiskey</li>
+                <li>1 Egg white</li>
+              </ul>
 
-              <h3>Glassware</h3>
-              <p>Rocks Glass</p>
+              <u>Garnish</u>
+              <ul>
+                <li>Skewer orance peel and maraschino cherry</li>
+              </ul>
             </div>
 
-            <div id="negroni" class="panel">
-              <h2>Negroni</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Add all main ingredients to a cocktail shaker.</li>
+              <li>Dry shake without ice to bind egg white.</li>
+              <li>Add ice to cocktail shaker and shake again.</li>
+              <li>Strain into rocks glass with large ice cube and garnish.</li>
+            </ol>
 
-              <div class="ingredients">
-                <strong>Ingredients</strong>
-                <ul>
-                  <li>30ml Gin</li>
-                  <li>30ml Campari</li>
-                  <li>30ml Sweet Vermouth</li>
-                </ul>
+            <h3>Glassware</h3>
+            <p>Rocks glass</p>
+          </div>
 
-                <u>Garnish</u>
-                <ul>
-                  <li>Dehydrated Orange</li>
-                </ul>
-              </div>
+          <div id="negroni" class="panel">
+            <h2>Negroni</h2>
 
-              <h3>Method</h3>
-              <ol>
-                <li>Add large ice cube to rocks glass.</li>
-                <li>Add all ingredients to glass and stir gently.</li>
-                <li>Garnish with dehydrated orange.</li>
-              </ol>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>30ml Gin</li>
+                <li>30ml Campari</li>
+                <li>30ml Sweet red vermouth</li>
+              </ul>
 
-              <h3>Glassware</h3>
-              <p>Rocks Glass</p>
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated Orange</li>
+              </ul>
             </div>
 
-            <div id="margarita" class="panel">
-              <h2>Margarita</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Add large ice cube to rocks glass.</li>
+              <li>Add gin, campari and vermouth to glass and stir gently.</li>
+              <li>Garnish with dehydrated orange.</li>
+            </ol>
 
-              <div class="ingredients">
-                <strong>Ingredients</strong>
-                <ul>
-                    <li>40ml Tequila</li>
-                    <li>20ml Triple sec</li>
-                    <li>20ml Lime juice</li>
-                </ul>
+            <h3>Glassware</h3>
+            <p>Rocks glass</p>
+          </div>
 
-                <u>Garnish</u>
-                <ul>
-                  <li>Salt rim</li>
-                  <li>Lime wedge</li>
-                </ul>
-              </div>
+          <div id="margarita" class="panel">
+            <h2>Margarita</h2>
 
-              <h3>Method</h3>
-              <ol>
-                <li>Wet glass rim with lime and coat with salt.</li>
-                <li>Add ice to salt rimmed cocktail glass.</li>
-                <li>Add tequila, triple sec and lime juice to cocktail shaker with ice and shake.</li>
-                <li>Strain cocktail through strainer into glass.</li>
-                <li>Garnish with lime wedge.</li>
-              </ol>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>40ml Tequila</li>
+                <li>20ml Triple sec</li>
+                <li>20ml Lime juice</li>
+              </ul>
 
-              <h3>Glassware</h3>
-              <p>Chilled Coupe Glass</p>
+              <u>Garnish</u>
+              <ul>
+                <li>Salt rim</li>
+                <li>Lime wedge</li>
+              </ul>
             </div>
 
-            <div id="mojito" class="panel">
-                <h2>Mojito</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Wet glass rim with lime and coat with salt.</li>
+              <li>Add ice to salt rimmed cocktail glass.</li>
+              <li>Add tequila, triple sec and lime juice to cocktail shaker with ice and shake.</li>
+              <li>Strain cocktail through strainer into glass.</li>
+              <li>Garnish with lime wedge.</li>
+            </ol>
 
-                <div class="ingredients">
-                    <strong>Ingredients</strong>
-                    <ul>
-                        <li>60ml Bourbon</li>
-                        <li>1 Sugar Cube</li>
-                        <li>2 Dash Angostura Bitters</li>
-                        <li>Orange Peel</li>
-                    </ul>
-                </div>
+            <h3>Glassware</h3>
+            <p>Chilled coupe glass</p>
+          </div>
 
-                <h3>Method</h3>
-                <ol>
-                    <li>Muddle sugar and bitters in a rocks glass.</li>
-                    <li>Add bourbon and ice.</li>
-                    <li>Stir until chilled.</li>
-                    <li>Garnish with orange peel.</li>
-                </ol>
+          <div id="spicy_margarita" class="panel">
+            <h2>Spicy Margarita</h2>
 
-                <h3>Glassware</h3>
-                <p>Rocks Glass</p>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>40ml Tequila</li>
+                <li>20ml Triple sec</li>
+                <li>20ml Lime juice</li>
+                <li>4 Dashes Tabasco</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Spicy salt rim</li>
+                <li>Lime wedge</li>
+              </ul>
             </div>
 
-            <div id="martini" class="panel">
-                <h2>Martini</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Wet glass rim with lime and coat with spicy salt.</li>
+              <li>Add ice to spicy salt rimmed cocktail glass.</li>
+              <li>Add tequila, triple sec, lime juice and tabasco to cocktail shaker with ice and shake.</li>
+              <li>Strain cocktail through strainer into glass.</li>
+              <li>Garnish with lime wedge.</li>
+            </ol>
 
-                <div class="ingredients">
-                    <strong>Ingredients</strong>
-                    <ul>
-                        <li>60ml Bourbon</li>
-                        <li>1 Sugar Cube</li>
-                        <li>2 Dash Angostura Bitters</li>
-                        <li>Orange Peel</li>
-                    </ul>
-                </div>
+            <h3>Glassware</h3>
+            <p>Chilled coupe glass</p>
+          </div>
 
-                <h3>Method</h3>
-                <ol>
-                    <li>Muddle sugar and bitters in a rocks glass.</li>
-                    <li>Add bourbon and ice.</li>
-                    <li>Stir until chilled.</li>
-                    <li>Garnish with orange peel.</li>
-                </ol>
+          <div id="mojito" class="panel">
+            <h2>Mojito</h2>
 
-                <h3>Glassware</h3>
-                <p>Rocks Glass</p>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>5-8 Mint leaves</li>
+                <li>50ml White rum</li>
+                <li>25ml Lime juice</li>
+                <li>15ml Simple syrup</li>
+                <li>Crushed ice</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Mint leaves</li>
+              </ul>
             </div>
 
-            <div id="daiquiri" class="panel">
-                <h2>Daiquiri</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Slap mint leaves and place at the bottom of the glass.</li>
+              <li>Add rum, lime juice and simple syrup.</li>
+              <li>Fill glass three-quarters full with crushed ice.</li>
+              <li>Churn vigorously with barspoon.</li>
+              <li>Top with more crushed ice and garnish with mint leaves.</li>
+            </ol>
 
-                <div class="ingredients">
-                    <strong>Ingredients</strong>
-                    <ul>
-                        <li>60ml Bourbon</li>
-                        <li>1 Sugar Cube</li>
-                        <li>2 Dash Angostura Bitters</li>
-                        <li>Orange Peel</li>
-                    </ul>
-                </div>
+            <h3>Glassware</h3>
+            <p>Tall glass</p>
+          </div>
 
-                <h3>Method</h3>
-                <ol>
-                    <li>Muddle sugar and bitters in a rocks glass.</li>
-                    <li>Add bourbon and ice.</li>
-                    <li>Stir until chilled.</li>
-                    <li>Garnish with orange peel.</li>
-                </ol>
+          <div id="martini" class="panel">
+            <h2>Martini</h2>
 
-                <h3>Glassware</h3>
-                <p>Rocks Glass</p>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>15ml Dry vermouth</li>
+                <li>60ml Gin</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Lemon twist</li>
+              </ul>
             </div>
 
-            <div id="manhattan" class="panel">
-                <h2>Manhattan</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Add vermouth and gin to a mixing glass and stir.</li>
+              <li>Strain cocktail into the chilled martini glass.</li>
+              <li>Garnish with lemon twist.</li>
+            </ol>
 
-                <div class="ingredients">
-                    <strong>Ingredients</strong>
-                    <ul>
-                        <li>60ml Bourbon</li>
-                        <li>1 Sugar Cube</li>
-                        <li>2 Dash Angostura Bitters</li>
-                        <li>Orange Peel</li>
-                    </ul>
-                </div>
+            <h3>Glassware</h3>
+            <p>Chilled martini glass</p>
+          </div>
 
-                <h3>Method</h3>
-                <ol>
-                    <li>Muddle sugar and bitters in a rocks glass.</li>
-                    <li>Add bourbon and ice.</li>
-                    <li>Stir until chilled.</li>
-                    <li>Garnish with orange peel.</li>
-                </ol>
+          <div id="daiquiri" class="panel">
+            <h2>Daiquiri</h2>
 
-                <h3>Glassware</h3>
-                <p>Rocks Glass</p>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>50ml White rum</li>
+                <li>25ml Lime juice</li>
+                <li>10ml Simple syrup</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Lime wedge</li>
+              </ul>
             </div>
 
-            <div id="fred_negroni" class="panel">
-                <h2>Fred Negroni</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Add ingredients to cocktail shaker with ice and shake.</li>
+              <li>Strain into chilled coupe glass.</li>
+              <li>Garnish with lime wedge.</li>
+            </ol>
 
-                <div class="ingredients">
-                    <strong>Ingredients</strong>
-                    <ul>
-                        <li>30ml Gin</li>
-                        <li>30ml Campari</li>
-                        <li>Farmhouse Red</li>
-                        <li>Dehydrated Oragne</li>
-                    </ul>
-                </div>
+            <h3>Glassware</h3>
+            <p>Chilled coupe glass</p>
+          </div>
 
-                <h3>Method</h3>
-                <ol>
-                  <li>Add large ice cube to rocks glass.</li>
-                  <li>Add gin and campari to glass and stir gently.</li>
-                  <li>Top with farmhouse red.</li>
-                  <li>Garnish with dehydrated orange.</li>
-                </ol>
+          <div id="manhattan" class="panel">
+            <h2>Manhattan</h2>
 
-                <h3>Glassware</h3>
-                <p>Rocks Glass</p>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>60ml Whiskey</li>
+                <li>10ml Sweet vermouth</li>
+                <li>2 Dashed Angostura bitters</li>
+                <li>1 Dash Orange bitters</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Maraschino cherry</li>
+              </ul>
             </div>
 
-            <div id="aperol_spritz" class="panel">
-                <h2>Aperol Spritz</h2>
+            <h3>Method</h3>
+            <ol>
+              <li>Add all main ingredients into a mixing glass and stir.</li>
+              <li>Strain into chilled coupe glass.</li>
+              <li>Garnish with Maraschino cherry.</li>
+            </ol>
 
-                <div class="ingredients">
-                    <strong>Ingredients</strong>
-                    <ul>
-                        <li>30ml Gin</li>
-                        <li>30ml Aperol</li>
-                        <li>30ml Prosecco</li>
-                        <li>Sparling water</li>
-                        <li>Dehydrated Oragne</li>
-                    </ul>
-                </div>
+            <h3>Glassware</h3>
+            <p>Chilled coupe glass</p>
+          </div>
 
-                <h3>Method</h3>
-                <ol>
-                  <li>Fill wine glass up with ice cubes.</li>
-                  <li>Add gin, aperol and prosecco, then top off with sparling water and stir.</li>
-                  <li>Garnish with dehydrated orange.</li>
-                </ol>
+          <div id="espresso_martini" class="panel">
+            <h2>Espresso Martini</h2>
 
-                <h3>Glassware</h3>
-                <p>Wine Glass</p>
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>40ml Vodka</li>
+                <li>30ml Khalua</li>
+                <li>15ml Cold brew coffee</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Coffee bean</li>
+              </ul>
             </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Add all main ingredients to cocktail shaker with ice and shake.</li>
+              <li>Pour (unstrained) into chilled coupe glass.</li>
+              <li>Garnish with coffee bean.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Chilled coupe glass</p>
+          </div>
+
+          <!-- SPRITZS -->
+          <div id="aperol_spritz" class="panel">
+            <h2>Aperol Spritz</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>60ml Aperol</li>
+                <li>60ml Sparkling wine</li>
+                <li>Sparling water</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated orange</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Fill wine glass up with ice cubes.</li>
+              <li>Add main ingredients then top off with sparkling water and stir.</li>
+              <li>Garnish with dehydrated orange.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Wine glass</p>
+          </div>
+
+          <div id="grapefruit_spritz" class="panel">
+            <h2>Pink Grapefruit Gin Spritz</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>30ml Gin</li>
+                <li>30ml Aperol</li>
+                <li>30ml Sparkling wine</li>
+                <li>Grapefruit soda</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated orange</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Fill wine glass up with ice cubes.</li>
+              <li>Add main ingredients then top off with grapefruit soda and stir.</li>
+              <li>Garnish with dehydrated orange.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Wine glass</p>
+          </div>
+
+          <div id="bianco_spritz" class="panel">
+            <h2>Martini Bianco Spritz</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>50ml Martini Bianco</li>
+                <li>75ml Sparkling wine</li>
+                <li>15ml Lemon juice</li>
+                <li>Sparkling water</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Lemon wedge</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Fill wine glass up with ice cubes.</li>
+              <li>Add main ingredients then top off with sparkling water and stir.</li>
+              <li>Garnish with lemon wedge.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Wine glass</p>
+          </div>
+
+          <!-- SOURS -->
+          <div id="mastiha_sour" class="panel">
+            <h2>Mastiha Sour</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>30ml Fresh lemon juice</li>
+                <li>60ml Mastiha</li>
+                <li>15ml Aquafaba</li>
+                <li>4 Dashes orange bitters</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated orange</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Add all main ingredients to shaker with ice and shake.</li>
+              <li>Strain into chilled coupe glass.</li>
+              <li>Garnish dehydrated orange.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Chilled coupe glass</p>
+          </div>
+
+          <!-- WILD ALE COCKTAILS -->
+          <div id="citray_spritz" class="panel">
+            <h2>Citray Gin Spritz</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>40ml Gin</li>
+                <li>40ml Citrus-y tap beer</li>
+                <li>Tonic water</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated orange</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Fill wine glass up with ice cubes.</li>
+              <li>Add main ingredients then top off with tonic water and stir.</li>
+              <li>Garnish with dehydrated orange.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Wine glass</p>
+          </div>
+
+          <div id="fred_negroni" class="panel">
+            <h2>Fred Negroni</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>30ml Gin</li>
+                <li>30ml Sweet red vermouth</li>
+                <li>30ml Campari</li>
+                <li>Farmhouse red</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated orange</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Add large ice cube to rocks glass.</li>
+              <li>Add gin, campari and vermouth to glass and stir gently.</li>
+              <li>Top with farmhouse red.</li>
+              <li>Garnish with dehydrated orange.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Rocks glass</p>
+          </div>
+
+          <div id="praline_frappe" class="panel">
+            <h2>Praline Frappe</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>75ml Praline</li>
+                <li>75ml Milk</li>
+                <li>1tsp sugar</li>
+                <li>1tsp Coffee</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Add all ingredients to cocktail shaker with ice and shake.</li>
+              <li>Pour (unstrained) into 473ml glass.</li>
+              <li>Top with ice and serve with straw.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>473ml glass</p>
+          </div>
+
+          <!-- APERITIFS, DIGESTIFS AND SAKE -->
+          <div id="aperitifs_digestifs" class="panel">
+            <h2>Aperitifs and Digestifs</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>60ml Chosen aperitif or digestif</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Pour neat into rocks glass and serve.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Rocks glass</p>
+          </div>
+
+          <div id="aperitif_spritz" class="panel">
+            <h2>Aperitif Spritz</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>60ml Chosen aperitif</li>
+                <li>60ml Sparkling wine</li>
+                <li>Sparling water</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated orange</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Fill wine glass up with ice cubes.</li>
+              <li>Add chosen aperitif and sparkling wine then top off with sparkling water and stir.</li>
+              <li>Garnish with dehydrated orange.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Wine glass</p>
+          </div>
+
+          <div id="sake" class="panel">
+            <h2>Sake</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>60ml Chosen sake</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Pour neat into rocks glass and serve.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Rocks glass</p>
+          </div>
+
+          <!-- NON-ALC DRINKS -->
+          <div id="hopflower_spritz" class="panel">
+            <h2>Aged Hop Flower & Lemon Spritz</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>70ml Hop flower and lemon syrup</li>
+                <li>Sparling water</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Dehydrated orange</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Fill wine glass up with ice cubes.</li>
+              <li>Add hop flower and lemon syrup then off with sparkling water and stir.</li>
+              <li>Garnish with dehydrated orange.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Wine glass</p>
+          </div>
+
+          <div id="lemon_lime_bitters" class="panel">
+            <h2>Lemon, Lime and Bitters</h2>
+
+            <div class="ingredients">
+              <strong>Ingredients</strong>
+              <ul>
+                <li>60ml Lemon, lime and bitters syrup</li>
+                <li>Sparkling water</li>
+              </ul>
+
+              <u>Garnish</u>
+              <ul>
+                <li>Lime wedge</li>
+              </ul>
+            </div>
+
+            <h3>Method</h3>
+            <ol>
+              <li>Add ice to tall glass and squeeze lime wedge over the top.</li>
+              <li>Top with sparkling water and lime wedge and a straw.</li>
+            </ol>
+
+            <h3>Glassware</h3>
+            <p>Tall glass</p>
+          </div>
+
         </main>
 
     </div>
